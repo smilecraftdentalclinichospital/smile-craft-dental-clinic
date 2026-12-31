@@ -1,8 +1,13 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Clock, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { PageHeroBanner } from "@/components/sections/PageHeroBanner";
 import { AppointmentForm } from "@/components/booking/AppointmentForm";
+import {
+  RevealFromLeft,
+  RevealFromRight,
+} from "@/components/ui/MotionPrimitives";
 import {
   getPublicDoctors,
   getPublicSettings,
@@ -38,27 +43,44 @@ export default async function BookAppointmentPage() {
         breadcrumbLabel="Book Appointment"
       />
 
-      <section className="bg-surface/60 py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Online Appointment Request Section with Premium Dental Background */}
+      <section className="relative overflow-hidden py-14 lg:py-24">
+        <Image
+          src="/images/clinic/clinic-reception-counter.jpg"
+          alt="Smile Craft Dental Clinic front reception counter"
+          fill
+          quality={88}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Balanced brand-aligned gradient scrim for contrast & readability */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#04373e]/82 via-[#06626e]/74 to-[#2e6716]/72"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Booking Form */}
-            <div className="lg:col-span-8">
+            {/* Booking Form (prominent crisp white glass container — untouched form logic!) */}
+            <RevealFromLeft className="lg:col-span-8">
               <Suspense
                 fallback={
-                  <div className="h-[620px] animate-pulse rounded-[28px] border border-[#dcebed] bg-white" />
+                  <div className="h-[620px] animate-pulse rounded-[28px] border border-white/40 bg-white/95" />
                 }
               >
-                <AppointmentForm
-                  treatments={treatments}
-                  doctors={doctors}
-                  settings={settings}
-                />
+                <div className="rounded-[30px] bg-white/96 p-1 backdrop-blur-md shadow-[0_32px_72px_-24px_rgba(3,28,32,0.48)]">
+                  <AppointmentForm
+                    treatments={treatments}
+                    doctors={doctors}
+                    settings={settings}
+                  />
+                </div>
               </Suspense>
-            </div>
+            </RevealFromLeft>
 
             {/* Info Sidebar */}
-            <aside className="lg:col-span-4 space-y-5">
-              <div className="rounded-[24px] border border-[#dfecef] bg-white p-6 shadow-card">
+            <RevealFromRight delay={0.1} className="lg:col-span-4 space-y-5">
+              <div className="rounded-[26px] border border-white/25 bg-white/95 p-6 shadow-xl backdrop-blur-md">
                 <h2 className="text-xl font-bold tracking-[-0.015em] text-foreground">
                   Clinic Information
                 </h2>
@@ -113,18 +135,18 @@ export default async function BookAppointmentPage() {
                 </div>
               </div>
 
-              <div className="rounded-[24px] border border-[#d6e8c2] bg-brand-green-soft/75 p-6">
-                <h3 className="text-sm font-bold text-brand-green-deep">
+              <div className="rounded-[26px] border border-white/25 bg-[#05353c]/75 p-6 text-white backdrop-blur-md shadow-xl">
+                <h3 className="text-sm font-bold text-[#b4f26e]">
                   Prefer Instant Assistance?
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-brand-charcoal">
+                <p className="mt-1.5 text-xs leading-relaxed text-white/85">
                   Speak directly with our front desk by phone or WhatsApp during
                   clinic hours.
                 </p>
                 <div className="mt-4 space-y-2.5">
                   <a
                     href={`tel:${settings.phone}`}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-brand-teal-dark shadow-sm hover:bg-brand-teal-soft transition-colors"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-[#053f47] shadow-sm hover:bg-[#f2fafa] transition-colors"
                   >
                     <Phone className="h-4 w-4 text-brand-teal" />
                     <span>Call {settings.phone}</span>
@@ -133,14 +155,14 @@ export default async function BookAppointmentPage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25A55F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1e9151] transition-colors"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25A55F] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1e9151] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Chat on WhatsApp</span>
                   </a>
                 </div>
               </div>
-            </aside>
+            </RevealFromRight>
           </div>
         </div>
       </section>

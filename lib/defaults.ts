@@ -79,7 +79,7 @@ export const DEFAULT_SETTINGS: WebsiteSettingsDTO = {
       "Experience advanced dental care, personalised treatments, and comfortable dental solutions at Smile Craft Dental Clinic.",
     primaryCtaLabel: "Book an Appointment",
     secondaryCtaLabel: "Explore Our Treatments",
-    imageUrl: "/images/hero-clinic.jpg",
+    imageUrl: "/images/clinic/clinic-reception-wide.jpg",
     trustIndicators: [
       "Professional Dental Care",
       "Personalised Treatment",
@@ -99,7 +99,7 @@ export const DEFAULT_SETTINGS: WebsiteSettingsDTO = {
       "Calm, hygienic consultation environment",
       "Convenient appointment scheduling seven days a week",
     ],
-    imageUrl: "/images/about-lounge.jpg",
+    imageUrl: "/images/clinic/clinic-reception-angled.jpg",
   },
   whyChooseUs: {
     eyebrow: "Why Choose Us",
@@ -180,6 +180,46 @@ export const DEFAULT_SETTINGS: WebsiteSettingsDTO = {
     patientEmailNotifications: true,
     whatsappNotifications: true,
   },
+  beforeAfter: [],
+  testimonials: [],
+  faqs: [
+    {
+      question: "How do I book an appointment at Smile Craft Dental Clinic?",
+      answer:
+        "You can submit an appointment request online using our Book an Appointment page, call us directly on 8089426329, or message us on WhatsApp. Online requests start as Pending until our clinic team confirms your slot.",
+      isActive: true,
+    },
+    {
+      question: "What are your clinic working hours?",
+      answer:
+        "We are open Monday to Saturday from 9:30 AM to 7:00 PM, and on Sunday from 10:00 AM to 2:00 PM.",
+      isActive: true,
+    },
+    {
+      question: "Where is Smile Craft Dental Clinic located?",
+      answer:
+        "Our clinic is located at 3, Kuthanur Road, Kulavanmukku, Kuzhalmannam, Palakkad, Kerala – 678702. You can click Get Directions in our Contact section to open our Google Business Profile map.",
+      isActive: true,
+    },
+    {
+      question: "What dental treatments are available at the clinic?",
+      answer:
+        "We offer General Dentistry, Root Canal Treatment, Dental Implants, Teeth Whitening, Braces & Orthodontics, Tooth Extraction, Cosmetic Dentistry, Pediatric Dentistry, and Gum Treatment.",
+      isActive: true,
+    },
+    {
+      question: "Can I choose a preferred doctor when booking online?",
+      answer:
+        "Yes. You may select Dr. Ajith Unni (Oral Medicine and Radiology), Dr. Ashwin K. Mathew (MDS Orthodontics), or choose no preference and our clinic will guide you based on your consultation need.",
+      isActive: true,
+    },
+    {
+      question: "Is my online booking automatically confirmed?",
+      answer:
+        "No. Every online request is recorded as Pending so our front desk can check live clinic availability and confirm your exact appointment time directly with you.",
+      isActive: true,
+    },
+  ],
 };
 
 export const DEFAULT_TREATMENTS: Omit<TreatmentDTO, "_id">[] = [
@@ -580,6 +620,49 @@ export const DEFAULT_DOCTORS: Omit<DoctorDTO, "_id">[] = [
     specialisation: "Orthodontics & Dentofacial Alignment",
     bio: "Dr. Ashwin K. Mathew holds an MDS in Orthodontics and focuses on individualised alignment care for children, teenagers, and adults—combining functional bite planning with balanced, natural smile aesthetics.",
     order: 2,
+    isActive: true,
+  },
+];
+
+export const DEFAULT_GALLERY = [
+  {
+    _id: "clinic-photo-1",
+    title: "Reception & Waiting Lounge",
+    description:
+      "Warm, welcoming reception area featuring our Smile Craft brand wall, marble desk, and comfortable seating.",
+    category: "Reception",
+    imageUrl: "/images/clinic/clinic-reception-wide.jpg",
+    order: 1,
+    isActive: true,
+  },
+  {
+    _id: "clinic-photo-2",
+    title: "Front Desk & Brand Wall",
+    description:
+      "Illuminated wood-slat feature wall with the official Smile Craft Dental Clinic signage and entry.",
+    category: "Clinic Interior",
+    imageUrl: "/images/clinic/clinic-reception-angled.jpg",
+    order: 2,
+    isActive: true,
+  },
+  {
+    _id: "clinic-photo-3",
+    title: "Check-In Counter",
+    description:
+      "Clean, well-lit front reception desk ready to welcome patients for consultations and follow-ups.",
+    category: "Reception",
+    imageUrl: "/images/clinic/clinic-reception-counter.jpg",
+    order: 3,
+    isActive: true,
+  },
+  {
+    _id: "clinic-photo-4",
+    title: "Patient Lounge",
+    description:
+      "Calm seating corner beside our clinic entrance and signature 'Smile better with us' wall.",
+    category: "Waiting Area",
+    imageUrl: "/images/clinic/clinic-lounge-smile.jpg",
+    order: 4,
     isActive: true,
   },
 ];

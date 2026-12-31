@@ -99,6 +99,31 @@ export interface WhyChooseUsItem {
   description: string;
 }
 
+export interface BeforeAfterCase {
+  title: string;
+  treatment?: string;
+  description?: string;
+  beforeImageUrl: string;
+  afterImageUrl: string;
+  beforeImagePublicId?: string;
+  afterImagePublicId?: string;
+  isActive: boolean;
+}
+
+export interface TestimonialItem {
+  patientName: string;
+  treatment?: string;
+  quote: string;
+  rating?: number; // Only set when verified
+  isActive: boolean;
+}
+
+export interface SiteFaqItem {
+  question: string;
+  answer: string;
+  isActive: boolean;
+}
+
 export interface WebsiteSettingsDTO {
   key: string;
   businessName: string;
@@ -164,4 +189,7 @@ export interface WebsiteSettingsDTO {
     patientEmailNotifications: boolean;
     whatsappNotifications: boolean;
   };
+  beforeAfter?: BeforeAfterCase[];
+  testimonials?: TestimonialItem[];
+  faqs?: SiteFaqItem[];
 }

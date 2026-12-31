@@ -21,6 +21,7 @@ import {
   getPublicTreatments,
 } from "@/lib/data";
 import { buildWhatsAppUrl } from "@/lib/utils";
+import { getTreatmentDisplayImage } from "@/lib/treatment-media";
 
 export async function generateStaticParams() {
   const treatments = await getPublicTreatments();
@@ -90,6 +91,11 @@ async function TreatmentDetailContent({
     .filter((t) => t.slug !== treatment.slug)
     .slice(0, 3);
 
+  const displayImage = getTreatmentDisplayImage(
+    treatment.slug,
+    treatment.imageUrl
+  );
+
   const whatsappUrl = buildWhatsAppUrl(
     settings.whatsappNumber,
     `Hello Smile Craft Dental Clinic, I would like to enquire about ${treatment.title}.`
@@ -116,7 +122,7 @@ async function TreatmentDetailContent({
           </nav>
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className={treatment.imageUrl ? "lg:col-span-7" : "lg:col-span-9"}>
+            <div className="lg:col-span-7">
               <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-teal-soft to-brand-green-soft text-brand-teal-deep ring-1 ring-[#d4e7ea]">
                 <DynamicIcon name={treatment.icon} className="h-6 w-6" />
               </span>
@@ -146,21 +152,20 @@ async function TreatmentDetailContent({
               </div>
             </div>
 
-            {treatment.imageUrl && (
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-white bg-white p-1.5 shadow-soft">
-                  <div className="relative h-full w-full overflow-hidden rounded-[18px]">
-                    <Image
-                      src={treatment.imageUrl}
-                      alt={treatment.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover"
-                    />
-                  </div>
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[26px] border border-white bg-white p-1.5 shadow-soft">
+                <div className="relative h-full w-full overflow-hidden rounded-[20px]">
+                  <Image
+                    src={displayImage}
+                    alt={treatment.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </section>

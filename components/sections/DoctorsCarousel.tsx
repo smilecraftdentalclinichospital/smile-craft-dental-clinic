@@ -43,7 +43,8 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
 
     const firstCard = el.querySelector<HTMLElement>("[data-doctor-card]");
     if (firstCard) {
-      const cardStep = firstCard.offsetWidth + 28; // gap-7 = 28px
+      const gap = window.innerWidth >= 640 ? 28 : 16;
+      const cardStep = firstCard.offsetWidth + gap;
       const idx = Math.round(el.scrollLeft / Math.max(1, cardStep));
       setActiveIndex(Math.min(doctors.length - 1, Math.max(0, idx)));
     }
@@ -76,7 +77,8 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
     const el = scrollerRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>("[data-doctor-card]");
-    const distance = card ? card.offsetWidth + 28 : 380;
+    const gap = window.innerWidth >= 640 ? 28 : 16;
+    const distance = card ? card.offsetWidth + gap : 300;
     el.scrollBy({ left: direction * distance, behavior: "smooth" });
   };
 
@@ -182,7 +184,7 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
         onPointerLeave={endDrag}
         onPointerCancel={endDrag}
         className={cn(
-          "no-scrollbar flex gap-7 overflow-x-auto pb-4 pt-2 scroll-smooth snap-x snap-mandatory",
+          "no-scrollbar flex gap-4 sm:gap-7 overflow-x-auto pb-4 pt-2 scroll-smooth snap-x snap-mandatory",
           isOverflowing ? "cursor-grab active:cursor-grabbing" : "",
           twoOrFewer && "md:justify-center"
         )}
@@ -192,15 +194,14 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
           <motion.article
             key={doctor._id || doctor.slug}
             data-doctor-card
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.52, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: Math.min(idx, 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "group relative flex shrink-0 snap-start flex-col overflow-hidden rounded-[26px] border border-[#dfecef] bg-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-teal/40 hover:shadow-[0_26px_54px_-24px_rgba(8,82,92,0.26)] select-none",
+              "group relative flex shrink-0 snap-start flex-col overflow-hidden rounded-[22px] sm:rounded-[28px] border border-[#dcebed] bg-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-teal/40 hover:shadow-[0_28px_60px_-24px_rgba(8,82,92,0.28)] select-none",
               twoOrFewer
-                ? "w-[86vw] max-w-[420px] sm:w-[390px] lg:w-[420px]"
-                : "w-[84vw] max-w-[380px] sm:w-[350px] lg:w-[376px]"
+                ? "w-[74vw] max-w-[290px] sm:w-[360px] sm:max-w-[440px] lg:w-[calc(50%-14px)] lg:max-w-[580px]"
+                : "w-[72vw] max-w-[280px] sm:w-[340px] sm:max-w-[380px] lg:w-[390px]"
             )}
           >
             {/* Top subtle brand accent bar on hover */}
@@ -210,7 +211,7 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
             />
 
             {/* Large Prominent Doctor Photograph / Editorial Monogram */}
-            <div className="relative aspect-[4/3.6] w-full overflow-hidden bg-gradient-to-br from-[#eaf6f8] via-[#f5faf9] to-[#eff7e6]">
+            <div className="relative aspect-[4/3] sm:aspect-[4/3.5] w-full overflow-hidden bg-gradient-to-br from-[#eaf6f8] via-[#f5faf9] to-[#eff7e6]">
               {doctor.imageUrl ? (
                 <>
                   <Image
@@ -218,7 +219,7 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
                     alt={doctor.name}
                     fill
                     draggable={false}
-                    sizes="(max-width: 640px) 86vw, 420px"
+                    sizes="(max-width: 640px) 74vw, 410px"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div
@@ -227,20 +228,20 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
                   />
                 </>
               ) : (
-                <div className="relative flex h-full w-full flex-col items-center justify-center p-8 text-center">
+                <div className="relative flex h-full w-full flex-col items-center justify-center p-5 sm:p-8 text-center">
                   {/* Subtle concentric geometric motif */}
                   <div
                     aria-hidden="true"
-                    className="absolute h-52 w-52 rounded-full border border-brand-teal/15"
+                    className="absolute h-36 w-36 sm:h-52 sm:w-52 rounded-full border border-brand-teal/15"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute h-36 w-36 rounded-full border border-brand-green/20"
+                    className="absolute h-24 w-24 sm:h-36 sm:w-36 rounded-full border border-brand-green/20"
                   />
-                  <div className="bg-brand-gradient relative flex h-24 w-24 items-center justify-center rounded-full border-4 border-white text-2xl font-extrabold tracking-tight text-white shadow-brand-glow transition-transform duration-500 group-hover:scale-105">
+                  <div className="bg-brand-gradient relative flex h-16 w-16 sm:h-24 sm:w-24 items-center justify-center rounded-full border-[3px] sm:border-4 border-white text-lg sm:text-2xl font-extrabold tracking-tight text-white shadow-brand-glow transition-transform duration-500 group-hover:scale-105">
                     {getInitials(doctor.name)}
                   </div>
-                  <p className="relative mt-4 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-teal-deep">
+                  <p className="relative mt-2.5 sm:mt-4 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal-deep">
                     Smile Craft Specialist
                   </p>
                 </div>
@@ -248,40 +249,40 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
             </div>
 
             {/* Card Body */}
-            <div className="flex flex-1 flex-col p-6 sm:p-7">
+            <div className="flex flex-1 flex-col p-4 sm:p-7">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6e8b5] bg-brand-green-soft px-3 py-1 text-[11.5px] font-bold text-brand-green-deep">
-                  <GraduationCap className="h-3.5 w-3.5 shrink-0" />
-                  <span>{doctor.qualification}</span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#d6e8b5] bg-brand-green-soft px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10.5px] sm:text-[11.5px] font-bold text-brand-green-deep">
+                  <GraduationCap className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+                  <span className="truncate max-w-[190px] sm:max-w-none">{doctor.qualification}</span>
                 </span>
               </div>
 
-              <h3 className="mt-4 text-[1.45rem] font-bold leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-brand-teal-deep">
+              <h3 className="mt-2.5 sm:mt-4 text-[1.15rem] sm:text-[1.45rem] font-bold leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-brand-teal-deep">
                 {doctor.name}
               </h3>
 
-              <p className="mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-brand-teal-deep">
-                <Stethoscope className="h-4 w-4 shrink-0" />
-                <span>{doctor.specialisation}</span>
+              <p className="mt-1 sm:mt-1.5 inline-flex items-center gap-1.5 text-[12px] sm:text-[13.5px] font-semibold text-brand-teal-deep">
+                <Stethoscope className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                <span className="truncate">{doctor.specialisation}</span>
               </p>
 
               {doctor.bio && (
-                <p className="mt-3.5 flex-1 text-[14px] leading-relaxed text-brand-muted line-clamp-3">
+                <p className="mt-2.5 sm:mt-3.5 flex-1 text-[12.5px] sm:text-[14px] leading-relaxed text-brand-muted line-clamp-2 sm:line-clamp-3">
                   {doctor.bio}
                 </p>
               )}
 
-              <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#ebf3f4] pt-5">
+              <div className="mt-4 sm:mt-6 flex items-center justify-between gap-2 border-t border-[#ebf3f4] pt-3.5 sm:pt-5">
                 <button
                   type="button"
                   onClick={() => {
                     if (dragRef.current.moved) return;
                     setSelectedDoctor(doctor);
                   }}
-                  className="group/btn inline-flex items-center gap-2 text-sm font-bold text-brand-teal-dark transition-colors hover:text-brand-teal"
+                  className="group/btn inline-flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-sm font-bold text-brand-teal-dark transition-colors hover:text-brand-teal"
                 >
                   <span>View Profile</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
                 </button>
 
                 <Link
@@ -291,11 +292,11 @@ export function DoctorsCarousel({ doctors }: { doctors: DoctorDTO[] }) {
                   }}
                   aria-label={`Book appointment with ${doctor.name}`}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full bg-brand-teal-soft px-3.5 py-2 text-xs font-bold text-brand-teal-dark transition-all hover:bg-brand-teal hover:text-white",
+                    "inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-brand-teal-soft px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11.5px] sm:text-xs font-bold text-brand-teal-dark transition-all hover:bg-brand-teal hover:text-white",
                     isDragging && "pointer-events-none"
                   )}
                 >
-                  <CalendarCheck className="h-3.5 w-3.5" />
+                  <CalendarCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   <span>Book</span>
                 </Link>
               </div>

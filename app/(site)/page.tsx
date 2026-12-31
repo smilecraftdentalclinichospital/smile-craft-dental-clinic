@@ -2,13 +2,16 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { TreatmentsGridSection } from "@/components/sections/TreatmentsGridSection";
+import { TreatmentsShowcase } from "@/components/sections/TreatmentsShowcase";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 import { DoctorsSection } from "@/components/sections/DoctorsSection";
+import { BeforeAfterSection } from "@/components/sections/BeforeAfterSlider";
 import { AppointmentCtaSection } from "@/components/sections/AppointmentCtaSection";
 import { GalleryGrid } from "@/components/sections/GalleryGrid";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactLocationSection } from "@/components/sections/ContactLocationSection";
-import { FadeInView } from "@/components/ui/MotionPrimitives";
+import { FadeInView, SplitHeading } from "@/components/ui/MotionPrimitives";
 import {
   getPublicDoctors,
   getPublicGallery,
@@ -26,31 +29,37 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroSection settings={settings} />
+      <HeroSection settings={settings} treatments={treatments} />
       <AboutSection settings={settings} showLearnMore />
-      <TreatmentsGridSection treatments={treatments} />
+      <TreatmentsShowcase treatments={treatments} />
+      <AppointmentCtaSection settings={settings} variant="inline" />
       <WhyChooseUsSection settings={settings} />
       <DoctorsSection doctors={doctors} />
-      <AppointmentCtaSection settings={settings} />
+      <BeforeAfterSection cases={settings.beforeAfter ?? []} />
+      <AppointmentCtaSection settings={settings} variant="banner" />
 
-      {/* Gallery Preview Section */}
-      <section className="bg-surface/60 border-t border-[#e6eff0] py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      {/* Clinic Gallery Preview */}
+      <section className="border-t border-[#e3eef0] bg-[#f7fbfb] py-16 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+          <FadeInView className="mb-10 sm:mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#d4e7ea] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal-deep">
-              Clinic Gallery
-            </span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-foreground sm:text-4xl">
-              Inside Smile Craft Dental Clinic
-            </h2>
+              <span className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.2em] text-brand-teal-deep">
+                <span className="h-[2px] w-8 bg-brand-gradient" />
+                Clinic Gallery
+              </span>
+              <SplitHeading
+                as="h2"
+                text="Inside Smile Craft Dental Clinic"
+                accentWord="Smile Craft"
+                className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-[#0e2226] sm:text-4xl lg:text-[2.75rem]"
+              />
             </div>
             <Link
               href="/gallery"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal-deep hover:text-brand-green-deep transition-colors"
+              className="group inline-flex items-center gap-1.5 text-sm font-bold text-brand-teal-dark hover:text-brand-green-deep transition-colors"
             >
               <span>View Full Gallery</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </FadeInView>
 
@@ -58,6 +67,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <TestimonialsSection testimonials={settings.testimonials ?? []} />
+      <FaqSection faqs={settings.faqs ?? []} settings={settings} />
       <ContactLocationSection settings={settings} />
     </>
   );

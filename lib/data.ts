@@ -3,6 +3,7 @@ import { connectDB, isMongoConfigured } from "@/lib/db";
 import { ensureInitialDataSeeded } from "@/lib/seed";
 import {
   DEFAULT_DOCTORS,
+  DEFAULT_GALLERY,
   DEFAULT_SETTINGS,
   DEFAULT_TREATMENTS,
 } from "@/lib/defaults";
@@ -61,6 +62,16 @@ export async function getPublicSettings(): Promise<WebsiteSettingsDTO> {
         ...DEFAULT_SETTINGS.notifications,
         ...(plain.notifications ?? {}),
       },
+      beforeAfter: Array.isArray(plain.beforeAfter)
+        ? plain.beforeAfter
+        : DEFAULT_SETTINGS.beforeAfter,
+      testimonials: Array.isArray(plain.testimonials)
+        ? plain.testimonials
+        : DEFAULT_SETTINGS.testimonials,
+      faqs:
+        Array.isArray(plain.faqs) && plain.faqs.length > 0
+          ? plain.faqs
+          : DEFAULT_SETTINGS.faqs,
     };
   } catch (err) {
     console.error("[Data] Failed to load settings from MongoDB:", err);
@@ -158,7 +169,7 @@ export async function getPublicGallery(): Promise<GalleryItemDTO[]> {
   cacheTag("gallery");
 
   if (!isMongoConfigured()) {
-    return [];
+    return DEFAULT_GALLERY;
   }
 
   try {
@@ -166,9 +177,12 @@ export async function getPublicGallery(): Promise<GalleryItemDTO[]> {
     const docs = await Gallery.find({ isActive: true })
       .sort({ order: 1, createdAt: -1 })
       .lean();
+    if (!docs || docs.length === 0) {
+      return DEFAULT_GALLERY;
+    }
     return serializeDoc<GalleryItemDTO[]>(docs);
   } catch (err) {
     console.error("[Data] Failed to load gallery from MongoDB:", err);
-    return [];
+    return DEFAULT_GALLERY;
   }
 }

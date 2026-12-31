@@ -44,14 +44,14 @@ export const metadata: Metadata = {
     title: `${CLINIC_CONSTANTS.businessName} | Dental Clinic in Kuzhalmannam, Palakkad`,
     description:
       "Personalised, patient-focused dental care in Kulavanmukku, Kuzhalmannam, Palakkad.",
-    images: [{ url: "/images/hero-clinic.jpg", width: 1200, height: 900 }],
+    images: [{ url: "/images/clinic/clinic-reception-wide.jpg", width: 1672, height: 941 }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${CLINIC_CONSTANTS.businessName} | Kuzhalmannam, Palakkad`,
     description:
       "Personalised dental treatments, root canal care, braces, implants, and consultations in Palakkad.",
-    images: ["/images/hero-clinic.jpg"],
+    images: ["/images/clinic/clinic-reception-wide.jpg"],
   },
   alternates: {
     canonical: "/",
