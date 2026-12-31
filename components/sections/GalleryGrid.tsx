@@ -85,8 +85,7 @@ export function GalleryGrid({
     );
   }
 
-  const activeItem =
-    lightboxIndex !== null ? displayed[lightboxIndex] : null;
+  const activeItem = lightboxIndex !== null ? displayed[lightboxIndex] : null;
 
   return (
     <div>
@@ -101,7 +100,7 @@ export function GalleryGrid({
                 setLightboxIndex(null);
               }}
               className={cn(
-                "rounded-full px-4 py-2 text-xs font-semibold transition-all",
+                "rounded-full px-4 py-2 text-xs font-bold transition-all",
                 selectedCategory === cat
                   ? "bg-brand-gradient text-white shadow-sm"
                   : "border border-[#dce9ec] bg-white text-brand-charcoal hover:border-brand-teal hover:text-brand-teal-deep"
@@ -113,42 +112,85 @@ export function GalleryGrid({
         </div>
       )}
 
-      <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
-        {displayed.map((item, idx) => (
-          <button
-            key={item._id}
-            type="button"
-            onClick={() => setLightboxIndex(idx)}
-            className="group relative block w-full break-inside-avoid overflow-hidden rounded-[22px] border border-[#dfecef] bg-white text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-teal/35 hover:shadow-[0_22px_46px_-22px_rgba(8,82,92,0.28)]"
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-alt">
-              <Image
-                src={item.imageUrl}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102428]/65 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand-teal-dark opacity-0 shadow-sm transition-all group-hover:opacity-100">
-                <Expand className="h-4 w-4" />
-              </span>
-            </div>
-            <div className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-deep">
-                {item.category}
-              </p>
-              <h3 className="mt-1 text-[15px] font-bold tracking-[-0.01em] text-foreground">
-                {item.title}
-              </h3>
-              {item.description && (
-                <p className="mt-1 text-xs leading-relaxed text-brand-muted line-clamp-2">
-                  {item.description}
-                </p>
+      {/* Balanced Varied Bento Editorial Grid */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+        {displayed.map((item, idx) => {
+          // Create an editorial rhythm: varied column spans without awkward gaps
+          const isLead = displayed.length === 4 ? idx === 0 : idx === 0 || idx === 3;
+          const spanClass =
+            displayed.length === 4
+              ? idx === 0
+                ? "sm:col-span-2 lg:col-span-7"
+                : idx === 1
+                  ? "lg:col-span-5"
+                  : idx === 2
+                    ? "lg:col-span-5"
+                    : "sm:col-span-2 lg:col-span-7"
+              : isLead
+                ? "sm:col-span-2 lg:col-span-7"
+                : "lg:col-span-5";
+
+          const aspectClass =
+            displayed.length === 4
+              ? idx === 0 || idx === 3
+                ? "aspect-[16/9]"
+                : "aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[290px]"
+              : "aspect-[16/10]";
+
+          return (
+            <button
+              key={item._id}
+              type="button"
+              onClick={() => setLightboxIndex(idx)}
+              className={cn(
+                "group relative block w-full overflow-hidden rounded-[24px] border border-[#dfecef] bg-white text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-teal/40 hover:shadow-[0_24px_50px_-22px_rgba(8,82,92,0.28)]",
+                spanClass
               )}
-            </div>
-          </button>
-        ))}
+            >
+              <div
+                className={cn(
+                  "relative w-full overflow-hidden bg-surface-alt",
+                  aspectClass
+                )}
+              >
+                <Image
+                  src={item.imageUrl}
+                  alt={item.title}
+                  fill
+                  quality={88}
+                  sizes={
+                    spanClass.includes("col-span-7")
+                      ? "(max-width: 1024px) 100vw, 58vw"
+                      : "(max-width: 1024px) 100vw, 42vw"
+                  }
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#07262b]/82 via-[#07262b]/18 to-transparent transition-opacity duration-300"
+                />
+
+                <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/92 text-brand-teal-dark opacity-90 shadow-sm backdrop-blur-xs transition-all duration-200 group-hover:scale-105 group-hover:opacity-100">
+                  <Expand className="h-4 w-4" />
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
+                  <span className="inline-flex items-center rounded-full bg-white/18 px-3 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#c7f68d] backdrop-blur-sm">
+                    {item.category}
+                  </span>
+                  <h3 className="mt-2 text-lg sm:text-xl font-bold tracking-[-0.015em] text-white">
+                    {item.title}
+                  </h3>
+                  {item.description && (
+                    <p className="mt-1 max-w-lg text-xs sm:text-[13px] leading-relaxed text-white/82 line-clamp-2">
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* Lightbox */}
@@ -158,7 +200,7 @@ export function GalleryGrid({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0d1d21]/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#091a1e]/92 p-4 backdrop-blur-sm"
             onClick={() => setLightboxIndex(null)}
             role="dialog"
             aria-modal="true"
@@ -168,7 +210,7 @@ export function GalleryGrid({
               type="button"
               onClick={() => setLightboxIndex(null)}
               aria-label="Close lightbox"
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
             >
               <X className="h-5 w-5" />
             </button>
@@ -184,7 +226,7 @@ export function GalleryGrid({
                     );
                   }}
                   aria-label="Previous image"
-                  className="absolute left-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                  className="absolute left-3 sm:left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
                 >
                   <ChevronLeft className="h-6 w-6" />
                 </button>
@@ -195,7 +237,7 @@ export function GalleryGrid({
                     setLightboxIndex((lightboxIndex + 1) % displayed.length);
                   }}
                   aria-label="Next image"
-                  className="absolute right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                  className="absolute right-3 sm:right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
                 >
                   <ChevronRight className="h-6 w-6" />
                 </button>
@@ -203,27 +245,30 @@ export function GalleryGrid({
             )}
 
             <motion.div
+              key={activeItem._id}
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.24 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+              className="w-full max-w-5xl overflow-hidden rounded-[26px] bg-white shadow-2xl"
             >
-              <div className="relative aspect-[16/10] w-full bg-[#102024]">
+              <div className="relative aspect-[16/9] w-full bg-[#0d1f23]">
                 <Image
                   src={activeItem.imageUrl}
                   alt={activeItem.title}
                   fill
-                  sizes="90vw"
+                  quality={95}
+                  sizes="92vw"
                   className="object-contain"
                 />
               </div>
-              <div className="flex flex-wrap items-start justify-between gap-4 p-5">
+              <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-teal-deep">
                     {activeItem.category}
                   </p>
-                  <h3 className="mt-1 text-lg font-semibold text-foreground">
+                  <h3 className="mt-1 text-lg font-bold text-foreground">
                     {activeItem.title}
                   </h3>
                   {activeItem.description && (
@@ -232,7 +277,7 @@ export function GalleryGrid({
                     </p>
                   )}
                 </div>
-                <span className="text-xs font-medium text-brand-muted tabular-nums">
+                <span className="rounded-full bg-surface px-3 py-1 text-xs font-bold text-brand-muted tabular-nums">
                   {lightboxIndex + 1} / {displayed.length}
                 </span>
               </div>

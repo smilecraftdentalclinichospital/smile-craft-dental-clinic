@@ -119,6 +119,26 @@ body {
   scrollbar-width: none;
 }
 
+/* Calm horizontal marquee ticker (pauses on hover, respects reduced-motion) */
+@keyframes scdc-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scdc-marquee {
+  display: flex;
+  width: max-content;
+  animation: scdc-marquee 38s linear infinite;
+}
+
+.animate-scdc-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* Focus visibility */
 :focus-visible {
   outline: 2px solid var(--brand-teal);
@@ -128,5 +148,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-scdc-marquee {
+    animation: none;
   }
 }

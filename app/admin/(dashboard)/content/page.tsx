@@ -7,13 +7,26 @@ import { AVAILABLE_ICONS } from "@/components/ui/DynamicIcon";
 import { cn } from "@/lib/utils";
 import type { WebsiteSettingsDTO } from "@/types";
 
-type TabKey = "hero" | "about" | "why" | "cta" | "contact" | "footer" | "seo";
+type TabKey =
+  | "hero"
+  | "about"
+  | "why"
+  | "cta"
+  | "beforeAfter"
+  | "testimonials"
+  | "faqs"
+  | "contact"
+  | "footer"
+  | "seo";
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "hero", label: "Hero Section" },
   { key: "about", label: "About Clinic" },
   { key: "why", label: "Why Choose Us" },
   { key: "cta", label: "CTA Banner" },
+  { key: "beforeAfter", label: "Before & After" },
+  { key: "testimonials", label: "Testimonials" },
+  { key: "faqs", label: "FAQs" },
   { key: "contact", label: "Contact & Maps" },
   { key: "footer", label: "Footer & Social" },
   { key: "seo", label: "SEO Defaults" },
@@ -657,6 +670,339 @@ export default function AdminContentPage() {
               )}
             </div>
           </>
+        )}
+
+        {activeTab === "beforeAfter" && (
+          <div className="space-y-4">
+            <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-xs leading-relaxed text-amber-900">
+              <strong>Patient Consent Notice:</strong> Only upload genuine,
+              consented Smile Craft Dental Clinic transformation photographs. If
+              no active cases are listed, the Before &amp; After section stays
+              automatically hidden on the website.
+            </div>
+            {(settings.beforeAfter ?? []).map((item, i) => (
+              <div
+                key={i}
+                className="rounded-2xl border border-[#e3eef0] bg-surface/60 p-4 space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={item.isActive}
+                      onChange={(e) => {
+                        const next = [...(settings.beforeAfter ?? [])];
+                        next[i] = { ...item, isActive: e.target.checked };
+                        setSettings({ ...settings, beforeAfter: next });
+                      }}
+                      className="accent-brand-teal"
+                    />
+                    <span>Show on website</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettings({
+                        ...settings,
+                        beforeAfter: (settings.beforeAfter ?? []).filter(
+                          (_, j) => j !== i
+                        ),
+                      })
+                    }
+                    className="rounded-lg border border-red-200 bg-white p-1.5 text-red-600"
+                    aria-label="Remove case"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    placeholder="Case title"
+                    value={item.title}
+                    onChange={(e) => {
+                      const next = [...(settings.beforeAfter ?? [])];
+                      next[i] = { ...item, title: e.target.value };
+                      setSettings({ ...settings, beforeAfter: next });
+                    }}
+                    className="rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Treatment (e.g. Braces & Orthodontics)"
+                    value={item.treatment || ""}
+                    onChange={(e) => {
+                      const next = [...(settings.beforeAfter ?? [])];
+                      next[i] = { ...item, treatment: e.target.value };
+                      setSettings({ ...settings, beforeAfter: next });
+                    }}
+                    className="rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <textarea
+                  rows={2}
+                  placeholder="Optional short note..."
+                  value={item.description || ""}
+                  onChange={(e) => {
+                    const next = [...(settings.beforeAfter ?? [])];
+                    next[i] = { ...item, description: e.target.value };
+                    setSettings({ ...settings, beforeAfter: next });
+                  }}
+                  className="w-full rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <ImageUploadField
+                    label="Before Image"
+                    folder="smile-craft/gallery"
+                    imageUrl={item.beforeImageUrl}
+                    imagePublicId={item.beforeImagePublicId}
+                    onChange={({ imageUrl, imagePublicId }) => {
+                      const next = [...(settings.beforeAfter ?? [])];
+                      next[i] = {
+                        ...item,
+                        beforeImageUrl: imageUrl,
+                        beforeImagePublicId: imagePublicId,
+                      };
+                      setSettings({ ...settings, beforeAfter: next });
+                    }}
+                  />
+                  <ImageUploadField
+                    label="After Image"
+                    folder="smile-craft/gallery"
+                    imageUrl={item.afterImageUrl}
+                    imagePublicId={item.afterImagePublicId}
+                    onChange={({ imageUrl, imagePublicId }) => {
+                      const next = [...(settings.beforeAfter ?? [])];
+                      next[i] = {
+                        ...item,
+                        afterImageUrl: imageUrl,
+                        afterImagePublicId: imagePublicId,
+                      };
+                      setSettings({ ...settings, beforeAfter: next });
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                setSettings({
+                  ...settings,
+                  beforeAfter: [
+                    ...(settings.beforeAfter ?? []),
+                    {
+                      title: "",
+                      treatment: "",
+                      description: "",
+                      beforeImageUrl: "",
+                      afterImageUrl: "",
+                      isActive: true,
+                    },
+                  ],
+                })
+              }
+              className="text-xs font-bold text-brand-teal-deep hover:underline"
+            >
+              + Add Consented Case
+            </button>
+          </div>
+        )}
+
+        {activeTab === "testimonials" && (
+          <div className="space-y-4">
+            <div className="rounded-xl border border-[#d4e7ea] bg-brand-teal-soft/60 px-4 py-3 text-xs leading-relaxed text-brand-teal-dark">
+              Publish only genuine, patient-approved feedback. Leave rating
+              blank unless verified. When empty, the Testimonials section stays
+              automatically hidden on the homepage.
+            </div>
+            {(settings.testimonials ?? []).map((item, i) => (
+              <div
+                key={i}
+                className="rounded-2xl border border-[#e3eef0] bg-surface/60 p-4 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={item.isActive}
+                      onChange={(e) => {
+                        const next = [...(settings.testimonials ?? [])];
+                        next[i] = { ...item, isActive: e.target.checked };
+                        setSettings({ ...settings, testimonials: next });
+                      }}
+                      className="accent-brand-teal"
+                    />
+                    <span>Show on website</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettings({
+                        ...settings,
+                        testimonials: (settings.testimonials ?? []).filter(
+                          (_, j) => j !== i
+                        ),
+                      })
+                    }
+                    className="rounded-lg border border-red-200 bg-white p-1.5 text-red-600"
+                    aria-label="Remove testimonial"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <input
+                    type="text"
+                    placeholder="Patient name"
+                    value={item.patientName}
+                    onChange={(e) => {
+                      const next = [...(settings.testimonials ?? [])];
+                      next[i] = { ...item, patientName: e.target.value };
+                      setSettings({ ...settings, testimonials: next });
+                    }}
+                    className="rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Treatment (optional)"
+                    value={item.treatment || ""}
+                    onChange={(e) => {
+                      const next = [...(settings.testimonials ?? [])];
+                      next[i] = { ...item, treatment: e.target.value };
+                      setSettings({ ...settings, testimonials: next });
+                    }}
+                    className="rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="number"
+                    min={1}
+                    max={5}
+                    placeholder="Verified rating (1-5)"
+                    value={item.rating ?? ""}
+                    onChange={(e) => {
+                      const next = [...(settings.testimonials ?? [])];
+                      const val = e.target.value ? Number(e.target.value) : undefined;
+                      next[i] = { ...item, rating: val };
+                      setSettings({ ...settings, testimonials: next });
+                    }}
+                    className="rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <textarea
+                  rows={3}
+                  placeholder="Genuine patient quote..."
+                  value={item.quote}
+                  onChange={(e) => {
+                    const next = [...(settings.testimonials ?? [])];
+                    next[i] = { ...item, quote: e.target.value };
+                    setSettings({ ...settings, testimonials: next });
+                  }}
+                  className="w-full rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                />
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                setSettings({
+                  ...settings,
+                  testimonials: [
+                    ...(settings.testimonials ?? []),
+                    {
+                      patientName: "",
+                      treatment: "",
+                      quote: "",
+                      isActive: true,
+                    },
+                  ],
+                })
+              }
+              className="text-xs font-bold text-brand-teal-deep hover:underline"
+            >
+              + Add Verified Testimonial
+            </button>
+          </div>
+        )}
+
+        {activeTab === "faqs" && (
+          <div className="space-y-4">
+            <p className="text-xs text-brand-muted">
+              Manage the expandable FAQ accordion shown on the homepage.
+            </p>
+            {(settings.faqs ?? []).map((item, i) => (
+              <div
+                key={i}
+                className="rounded-2xl border border-[#e3eef0] bg-surface/60 p-4 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={item.isActive}
+                      onChange={(e) => {
+                        const next = [...(settings.faqs ?? [])];
+                        next[i] = { ...item, isActive: e.target.checked };
+                        setSettings({ ...settings, faqs: next });
+                      }}
+                      className="accent-brand-teal"
+                    />
+                    <span>Show on website</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettings({
+                        ...settings,
+                        faqs: (settings.faqs ?? []).filter((_, j) => j !== i),
+                      })
+                    }
+                    className="rounded-lg border border-red-200 bg-white p-1.5 text-red-600"
+                    aria-label="Remove FAQ"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  placeholder="Question"
+                  value={item.question}
+                  onChange={(e) => {
+                    const next = [...(settings.faqs ?? [])];
+                    next[i] = { ...item, question: e.target.value };
+                    setSettings({ ...settings, faqs: next });
+                  }}
+                  className="w-full rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm font-semibold"
+                />
+                <textarea
+                  rows={3}
+                  placeholder="Answer"
+                  value={item.answer}
+                  onChange={(e) => {
+                    const next = [...(settings.faqs ?? [])];
+                    next[i] = { ...item, answer: e.target.value };
+                    setSettings({ ...settings, faqs: next });
+                  }}
+                  className="w-full rounded-xl border border-[#d6e5e8] bg-white px-3 py-2 text-sm"
+                />
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                setSettings({
+                  ...settings,
+                  faqs: [
+                    ...(settings.faqs ?? []),
+                    { question: "", answer: "", isActive: true },
+                  ],
+                })
+              }
+              className="text-xs font-bold text-brand-teal-deep hover:underline"
+            >
+              + Add FAQ Item
+            </button>
+          </div>
         )}
 
         {activeTab === "seo" && (

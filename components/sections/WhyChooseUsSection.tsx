@@ -1,5 +1,13 @@
+import Image from "next/image";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
-import { FadeInView } from "@/components/ui/MotionPrimitives";
+import {
+  ParallaxFrame,
+  RevealFromLeft,
+  RevealFromRight,
+  SplitHeading,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
 import type { WebsiteSettingsDTO } from "@/types";
 
 export function WhyChooseUsSection({
@@ -10,53 +18,83 @@ export function WhyChooseUsSection({
   const { whyChooseUs } = settings;
 
   return (
-    <section className="relative overflow-hidden bg-white py-20 lg:py-28">
+    <section className="relative overflow-hidden py-20 text-white lg:py-32">
+      {/* High-Resolution Dental Clinic Background Image with subtle parallax */}
+      <ParallaxFrame
+        offset={26}
+        className="pointer-events-none absolute -inset-y-14 inset-x-0"
+      >
+        <Image
+          src="/images/editorial/why-choose-bg.jpg"
+          alt="Modern calm dental treatment suite interior"
+          fill
+          sizes="100vw"
+          className="object-cover object-[center_45%] sm:object-center"
+        />
+      </ParallaxFrame>
+
+      {/* Brand-aligned clinical teal & subtle green scrim for crisp legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-12 h-72 w-72 rounded-full bg-brand-teal/[0.045] blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#04363e]/92 via-[#06525d]/86 to-[#0a4e46]/84"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-brand-green/18 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          <FadeInView className="lg:col-span-4 space-y-5 lg:sticky lg:top-28 lg:self-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#d6e8b5] bg-brand-green-soft px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-green-deep">
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Storytelling Heading (enters from Left) */}
+          <RevealFromLeft className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start space-y-6">
+            <span className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.2em] text-[#b4f26e]">
+              <span className="h-[2px] w-8 bg-[#8bd135]" />
               {whyChooseUs.eyebrow}
             </span>
-            <h2 className="text-3xl font-extrabold leading-[1.15] tracking-[-0.025em] text-foreground sm:text-4xl">
-              {whyChooseUs.headline}
-            </h2>
-            <p className="text-[15.5px] font-normal leading-relaxed text-brand-muted">
+
+            <SplitHeading
+              as="h2"
+              text={whyChooseUs.headline}
+              accentWord="Comfort."
+              accentClassName="text-[#b4f26e]"
+              className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.1rem]"
+            />
+
+            <p className="max-w-md text-[15.5px] leading-[1.74] text-white/86">
               {whyChooseUs.subheadline}
             </p>
-            <div className="pt-1">
-              <div
-                className="bg-brand-gradient h-1.5 w-20 rounded-full"
-                aria-hidden="true"
-              />
-            </div>
-          </FadeInView>
+          </RevealFromLeft>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
-            {whyChooseUs.items.map((item, idx) => (
-              <FadeInView key={item.title} delay={idx * 0.05}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e0ecef] bg-surface/65 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-teal/40 hover:bg-white hover:shadow-soft">
-                  <div
-                    aria-hidden="true"
-                    className="bg-brand-gradient absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                  />
-                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-teal-soft to-brand-green-soft text-brand-teal-deep ring-1 ring-[#d7e8eb] transition-all duration-300 group-hover:bg-brand-gradient group-hover:text-white group-hover:ring-transparent">
-                    <DynamicIcon name={item.icon} className="h-5 w-5" />
-                  </span>
-                  <h3 className="text-[16.5px] font-bold tracking-[-0.01em] text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-[14px] font-normal leading-relaxed text-brand-muted">
-                    {item.description}
-                  </p>
-                </div>
-              </FadeInView>
-            ))}
-          </div>
+          {/* Right Translucent Pillar Cards (enter from Right with stagger) */}
+          <RevealFromRight delay={0.08} className="lg:col-span-7">
+            <StaggerContainer
+              stagger={0.09}
+              className="divide-y divide-white/18 rounded-[28px] border border-white/18 bg-[#042f36]/55 px-5 py-2 backdrop-blur-md shadow-[0_28px_60px_-24px_rgba(2,22,26,0.55)] sm:px-8"
+            >
+              {whyChooseUs.items.map((item, idx) => (
+                <StaggerItem key={item.title} direction="right">
+                  <div className="group flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:gap-6">
+                    <div className="flex items-center gap-4 shrink-0">
+                      <span className="text-sm font-extrabold tabular-nums tracking-wider text-[#b4f26e]">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/14 text-[#b4f26e] ring-1 ring-white/20 transition-all duration-300 group-hover:bg-[#8bd135] group-hover:text-[#04363e]">
+                        <DynamicIcon name={item.icon} className="h-5 w-5" />
+                      </span>
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-lg sm:text-xl font-bold tracking-[-0.015em] text-white">
+                        {item.title}
+                      </h3>
+                      <p className="text-[14.5px] leading-[1.7] text-white/82">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </RevealFromRight>
         </div>
       </div>
     </section>

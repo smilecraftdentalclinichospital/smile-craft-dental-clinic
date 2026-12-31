@@ -70,6 +70,9 @@ export async function PUT(request: Request) {
       "seo",
       "appointmentSlots",
       "notifications",
+      "beforeAfter",
+      "testimonials",
+      "faqs",
     ] as const;
 
     const update: Record<string, unknown> = { key: "default" };

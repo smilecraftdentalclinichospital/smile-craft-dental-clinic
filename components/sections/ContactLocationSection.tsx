@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Clock,
   ExternalLink,
@@ -7,7 +8,11 @@ import {
   Navigation,
   Phone,
 } from "lucide-react";
-import { FadeInView } from "@/components/ui/MotionPrimitives";
+import {
+  FadeInView,
+  RevealFromLeft,
+  RevealFromRight,
+} from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import type { WebsiteSettingsDTO } from "@/types";
 
@@ -43,8 +48,18 @@ export function ContactLocationSection({
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Contact Details Card */}
-          <FadeInView className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-[28px] border border-[#dcebed] bg-surface p-7 shadow-card sm:p-8">
+          <RevealFromLeft className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#dcebed] bg-surface shadow-card">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-alt">
+                <Image
+                  src="/images/clinic/clinic-lounge-smile.jpg"
+                  alt="Smile Craft Dental Clinic welcoming interior lounge"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-teal-deep shadow-sm ring-1 ring-[#dfecef]">
@@ -141,11 +156,12 @@ export function ContactLocationSection({
                   <span>WhatsApp Us</span>
                 </a>
               </div>
+              </div>
             </div>
-          </FadeInView>
+          </RevealFromLeft>
 
           {/* Google Maps Embed */}
-          <FadeInView delay={0.08} className="lg:col-span-7">
+          <RevealFromRight delay={0.1} className="lg:col-span-7">
             <div className="relative h-full min-h-[380px] overflow-hidden rounded-[28px] border border-[#dcebed] bg-surface shadow-card">
               <iframe
                 title="Smile Craft Dental Clinic location on Google Maps"
@@ -165,7 +181,7 @@ export function ContactLocationSection({
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
-          </FadeInView>
+          </RevealFromRight>
         </div>
       </div>
     </section>

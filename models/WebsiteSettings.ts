@@ -65,6 +65,28 @@ export interface IWebsiteSettings extends Document {
     patientEmailNotifications: boolean;
     whatsappNotifications: boolean;
   };
+  beforeAfter: {
+    title: string;
+    treatment?: string;
+    description?: string;
+    beforeImageUrl: string;
+    afterImageUrl: string;
+    beforeImagePublicId?: string;
+    afterImagePublicId?: string;
+    isActive: boolean;
+  }[];
+  testimonials: {
+    patientName: string;
+    treatment?: string;
+    quote: string;
+    rating?: number;
+    isActive: boolean;
+  }[];
+  faqs: {
+    question: string;
+    answer: string;
+    isActive: boolean;
+  }[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -151,6 +173,43 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
       clinicEmailNotifications: { type: Boolean, default: true },
       patientEmailNotifications: { type: Boolean, default: true },
       whatsappNotifications: { type: Boolean, default: true },
+    },
+    beforeAfter: {
+      type: [
+        {
+          title: { type: String, required: true, trim: true },
+          treatment: { type: String, trim: true, default: "" },
+          description: { type: String, trim: true, default: "" },
+          beforeImageUrl: { type: String, required: true, trim: true },
+          afterImageUrl: { type: String, required: true, trim: true },
+          beforeImagePublicId: { type: String, trim: true, default: "" },
+          afterImagePublicId: { type: String, trim: true, default: "" },
+          isActive: { type: Boolean, default: true },
+        },
+      ],
+      default: [],
+    },
+    testimonials: {
+      type: [
+        {
+          patientName: { type: String, required: true, trim: true },
+          treatment: { type: String, trim: true, default: "" },
+          quote: { type: String, required: true, trim: true },
+          rating: { type: Number, min: 1, max: 5 },
+          isActive: { type: Boolean, default: true },
+        },
+      ],
+      default: [],
+    },
+    faqs: {
+      type: [
+        {
+          question: { type: String, required: true, trim: true },
+          answer: { type: String, required: true, trim: true },
+          isActive: { type: Boolean, default: true },
+        },
+      ],
+      default: [],
     },
   },
   { timestamps: true }
